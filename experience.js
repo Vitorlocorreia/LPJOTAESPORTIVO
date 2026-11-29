@@ -22,12 +22,9 @@ export function setupExperience({setHorizontal,updateCaseControls,count}) {
       .to('.world-type',{xPercent:-18,scale:1.2,duration:1.15,ease:'none'},0)
       .to('.hero-bottom,.hero-top,.object-caption',{opacity:0,ease:'none'},0)
       ;
-    const cases=$('.cases'),track=$('.case-track'),win=$('.case-window');cases.classList.add('pin-layout');win.classList.add('is-pinned');win.scrollLeft=0;
-    const distance=()=>Math.max(0,track.scrollWidth-win.clientWidth);
-    const tween=gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:cases,start:'top top',end:()=>'+='+distance()*.8,pin:true,scrub:.65,invalidateOnRefresh:true,onUpdate:self=>updateCaseControls(Math.round(self.progress*(count-1)))}});setHorizontal(tween.scrollTrigger);
     gsap.to('.team-main',{y:-60,rotation:-1,ease:'none',scrollTrigger:{trigger:'.team',start:'top bottom',end:'bottom top',scrub:1}});
     gsap.to('.team-secondary',{y:-120,rotation:3,ease:'none',scrollTrigger:{trigger:'.team',start:'top bottom',end:'bottom top',scrub:1}});
-    return()=>{setHorizontal(null);window.JOTA_HERO_PROGRESS=undefined;cases.classList.remove('pin-layout');win.classList.remove('is-pinned');};
+    return()=>{window.JOTA_HERO_PROGRESS=undefined;};
   });
   const manifesto=$('.manifesto-text'),original=manifesto.innerHTML;
   mm.add('(min-width: 701px) and (prefers-reduced-motion: no-preference)',()=>{
